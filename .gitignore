@@ -20,3 +20,6 @@ datapower/local/*
 *.tfvars
 tfplan
 tfplan
+
+# plano salvo do Terraform: guarda valores do plan (e-mail, conta)
+*.tfplan
