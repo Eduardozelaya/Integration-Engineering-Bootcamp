@@ -52,9 +52,17 @@ resource "aws_budgets_budget" "gasto_zero" {
   time_unit    = "MONTHLY"
 
   # Medir o uso ANTES dos creditos: no plano gratuito, o gasto liquido e sempre zero.
-  cost_types {
-    include_credit = false
-    include_refund = false
+  metrics = ["UnblendedCost"]
+
+  billing_view_arn = "arn:aws:billing::${data.aws_caller_identity.conta.account_id}:billingview/primary"
+
+  filter_expression {
+    not {
+      dimensions {
+        key    = "RECORD_TYPE"
+        values = ["Credit", "Refund"]
+      }
+    }
   }
 
   notification {
